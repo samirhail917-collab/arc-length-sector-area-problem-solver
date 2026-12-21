@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arc Length and Sector Area Problem Solver</title><meta name="description" content="Solve arc length, sector area and sector perimeter with worked steps.">
+<style>body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f0f9ff;color:#122a3a}main{max-width:820px;margin:auto;padding:28px 18px 48px}.card{background:#fff;border-radius:18px;padding:24px;box-shadow:0 8px 30px #0002}.tag{background:#e0f2fe;padding:5px 10px;border-radius:99px}label{display:block;font-weight:650;margin:16px 0 6px}input,select{width:100%;box-sizing:border-box;padding:12px;border:1px solid #7dd3fc;border-radius:10px;font-size:1rem}button{margin-top:20px;background:#0284c7;color:#fff;border:0;padding:13px 22px;border-radius:10px;font-weight:700;cursor:pointer}#out{margin-top:20px;background:#f0f9ff;border-left:5px solid #0284c7;padding:16px;border-radius:10px;white-space:pre-line}.warn{background:#fff7ed;border:1px solid #fed7aa;padding:14px;border-radius:10px}footer{margin-top:24px;color:#456173}a{color:#0369a1}</style></head>
+<body><main><div class="card"><span class="tag">Maths · circles</span><h1>Arc Length and Sector Area Problem Solver</h1>
+<p>A sector is a slice of a circle. Its angle tells you what fraction of the whole circle you have — use that fraction of the circumference or area.</p>
+<p><strong>Key formulae:</strong> arc = (θ ÷ 360) × 2πr &nbsp;|&nbsp; sector area = (θ ÷ 360) × πr²</p>
+<label for="mode">What do you want to find?</label><select id="mode" onchange="setup()"></select>
+<label id="l0" for="a"></label><input id="a" type="number" step="any">
+<label id="l1" for="b"></label><input id="b" type="number" step="any">
+<label id="l2" for="c"></label><input id="c" type="number" step="any">
+<button onclick="solve()">Solve with steps</button><div id="out" aria-live="polite"></div>
+<h2>Practice</h2><p>A sector has radius 6 cm and angle 90°. Find its arc length and area.</p>
+<details><summary>Reveal worked answer</summary><p>90° is a quarter of a circle. Arc = ¼ × 2π × 6 = 3π ≈ 9.42 cm. Area = ¼ × π × 36 = 9π ≈ 28.3 cm².</p></details>
+<p class="warn"><strong>Common mistake:</strong> using diameter instead of radius, or forgetting the two straight edges in a sector's perimeter. Halve the diameter first.</p></div>
+<footer>Created by Samir Hail (<a href="https://github.com/samirhail917-collab">@samirhail917-collab</a>). Original code, MIT licensed. No data leaves your browser.</footer></main>
+<script>
+const M=[
+{t:'Arc length',l:['Radius r','Angle θ (degrees)','Not needed — leave as 1'],d:[6,90,1],f:'arc = (θ ÷ 360) × 2πr',u:'(same unit as radius)',calc:(a,b)=>(b/360)*2*Math.PI*a,sub:(a,b)=>'('+b+' ÷ 360) × 2π × '+a,chk:'Check the fraction: 90° is a quarter of the circumference.'},
+{t:'Sector area',l:['Radius r','Angle θ (degrees)','Not needed — leave as 1'],d:[6,90,1],f:'area = (θ ÷ 360) × πr²',u:'square units',calc:(a,b)=>(b/360)*Math.PI*a*a,sub:(a,b)=>'('+b+' ÷ 360) × π × '+a+'²',chk:'Area units are squared — cm², m², and so on.'},
+{t:'Sector perimeter',l:['Radius r','Angle θ (degrees)','Not needed — leave as 1'],d:[6,90,1],f:'perimeter = arc length + 2r',u:'(same unit as radius)',calc:(a,b)=>(b/360)*2*Math.PI*a+2*a,sub:(a,b)=>'('+b+' ÷ 360) × 2π × '+a+' + 2 × '+a,chk:'Do not forget both straight radius edges.'},
+{t:'Radius from arc length',l:['Arc length','Angle θ (degrees)','Not needed — leave as 1'],d:[9.424778,90,1],f:'r = arc × 360 ÷ (2πθ)',u:'(same unit as arc length)',calc:(a,b)=>a*360/(2*Math.PI*b),sub:(a,b)=>a+' × 360 ÷ (2π × '+b+')',chk:'Substitute back to recover the arc length.'}];
+const fmt=x=>Number(x.toFixed(6)).toString();const sel=document.getElementById('mode');
+M.forEach((m,i)=>{let o=document.createElement('option');o.value=i;o.textContent=m.t;sel.appendChild(o)});
+function setup(){let m=M[sel.value];['a','b','c'].forEach((id,i)=>{document.getElementById('l'+i).textContent=m.l[i];document.getElementById(id).value=m.d[i]});solve()}
+function solve(){let m=M[sel.value],v=['a','b','c'].map(id=>parseFloat(document.getElementById(id).value)),o=document.getElementById('out');
+if(v.some(x=>!isFinite(x))){o.textContent='Please enter every number. Blank or invalid values cannot be solved.';return}
+if(v[0]<=0||v[1]<=0||v[1]>360){o.textContent='Radius must be greater than zero and the sector angle must be between 0° and 360°.';return}
+let r=m.calc(v[0],v[1],v[2]);o.textContent='Formula: '+m.f+'\nSubstitute: '+m.sub(fmt(v[0]),fmt(v[1]),fmt(v[2]))+'\nAnswer: '+fmt(r)+' '+m.u+'\n'+m.chk}
+setup();
+</script></body></html>
